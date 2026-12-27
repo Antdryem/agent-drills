@@ -10,8 +10,11 @@ One a day for ten days, each with code you can run and the numbers it produced.
 | # | Exercise | Question |
 | --- | --- | --- |
 | 01 | [The Trial](01-el-juicio/) | Which of my tasks actually need an agent? |
+| 02 | [Surface Duel](02-duelo-de-superficies/) | Where should a monthly reconciliation run? |
+| 03a | [Blind Brief](03a-brief-ciego/) | Is the written brief enough for someone who wasn't there? |
+| 03b | [Context Diet](03b-dieta-de-contexto/) | What should a support assistant read before answering? |
 
-The other nine are added as I do them.
+The rest are added as I do them.
 
 ## What this demonstrates
 
@@ -20,6 +23,13 @@ The other nine are added as I do them.
 - Capping spend on each call and recording what each run cost
 - Testing the evaluator with a prompt injection planted in its input
 - Validating the input before spending money, and turning model answers into a scorecard
+- Building an n8n workflow that takes two CSV uploads and sends them to the Claude API
+- Grading a chat, a headless agent and a single API call against one answer key, by cost, quality and human minutes
+- Planting an instruction inside business data and checking whether the model obeys it
+- Reading an agent's event log to see whether it ran code or touched the answer key
+- Testing a written brief on a model with no tools, files or memory, and grading each version against a point key
+- Comparing three ways of giving a model the same documents (all at once, a curated file, search with grep) on cost, accuracy and review time, with prompt caching off
+- Limiting an agent to reading and searching a temporary copy of the documents, with the answer key outside it
 
 ## About
 
