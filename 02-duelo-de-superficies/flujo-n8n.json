@@ -1,0 +1,141 @@
+{
+  "name": "Surface duel, C",
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Upload CSVs",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "webhookId": "7b1f4c2e-9a3d-4f6b-8c1a-2d5e7f9a0b13",
+      "parameters": {
+        "formTitle": "Conciliacion de cobranza",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "ventas",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "acceptFileTypes": ".csv",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "pagos",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "acceptFileTypes": ".csv",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "node-2",
+      "name": "Read ventas",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "parameters": {
+        "operation": "text",
+        "binaryPropertyName": "ventas",
+        "destinationKey": "ventas",
+        "options": {}
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "node-3",
+      "name": "Read pagos",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "parameters": {
+        "operation": "text",
+        "binaryPropertyName": "pagos",
+        "destinationKey": "pagos",
+        "options": {
+          "keepSource": "json"
+        }
+      },
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "id": "node-4",
+      "name": "Claude",
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "claude-sonnet-5-6"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=# Encargo: conciliación de cobranza\n\nTienes dos archivos:\n\n- `ventas.csv`: facturas emitidas (folio, fecha, cliente, total, estatus, notas).\n- `pagos.csv`: pagos recibidos (id_pago, fecha, referencia, monto).\n\nConcílialos y entrega las excepciones.\n\n## Reglas\n\n1. Un pago corresponde a una factura cuando su referencia contiene el folio, sin importar mayúsculas, espacios ni guiones.\n2. Dos pagos con la misma referencia, la misma fecha y el mismo monto son un solo pago capturado dos veces: cuéntalo una vez y repórtalo como DUPLICADO.\n3. Una factura puede pagarse en varias partes: súmalas.\n4. Una diferencia de hasta $1.00 entre lo pagado y el total es redondeo, no es excepción.\n5. Las facturas CANCELADA no se concilian.\n\n## Excepciones\n\n| tipo | cuándo | monto que se reporta |\n| --- | --- | --- |\n| SIN PAGO | factura vigente sin ningún pago | total de la factura |\n| PAGO PARCIAL | se pagó menos que el total | lo que falta |\n| PAGO DE MÁS | se pagó más que el total | lo que sobra |\n| DUPLICADO | el mismo pago capturado dos veces | monto de ese pago |\n| SIN FACTURA | pago cuya referencia no corresponde a ninguna factura | monto del pago |\n\nEn SIN FACTURA, la columna folio lleva la referencia del pago tal como viene.\n\n## Entrega\n\nUna tabla en markdown con exactamente estas columnas y una fila por excepción:\n\n| tipo | folio | monto |\n| --- | --- | --- |\n\nEl monto va con dos decimales, sin signo de pesos y sin separador de miles.\n\nDespués de la tabla, una sola línea con lo que una persona deba revisar. Si no hay nada, escribe \"Nada que revisar\".\n\n### ventas.csv\n{{ $json.ventas }}\n\n### pagos.csv\n{{ $json.pagos }}",
+              "role": "user"
+            }
+          ]
+        },
+        "simplify": false,
+        "options": {
+          "includeMergedResponse": true,
+          "maxTokens": 16000
+        }
+      },
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Upload CSVs": {
+      "main": [
+        [
+          {
+            "node": "Read ventas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read ventas": {
+      "main": [
+        [
+          {
+            "node": "Read pagos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read pagos": {
+      "main": [
+        [
+          {
+            "node": "Claude",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}
