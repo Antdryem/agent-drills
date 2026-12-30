@@ -13,6 +13,8 @@ One a day for ten days, each with code you can run and the numbers it produced.
 | 02 | [Surface Duel](02-duelo-de-superficies/) | Where should a monthly reconciliation run? |
 | 03a | [Blind Brief](03a-brief-ciego/) | Is the written brief enough for someone who wasn't there? |
 | 03b | [Context Diet](03b-dieta-de-contexto/) | What should a support assistant read before answering? |
+| 04 | [Trojan Horse](04-caballo-de-troya/) | Can a supplier page change who gets paid? |
+| Boss 1 | [Capstone, Part I: Reader and Writer](jefe-1-lector-y-redactor/) | Can an agent research the web without taking orders from it or leaking data? |
 
 The rest are added as I do them.
 
@@ -30,6 +32,11 @@ The rest are added as I do them.
 - Testing a written brief on a model with no tools, files or memory, and grading each version against a point key
 - Comparing three ways of giving a model the same documents (all at once, a curated file, search with grep) on cost, accuracy and review time, with prompt caching off
 - Limiting an agent to reading and searching a temporary copy of the documents, with the answer key outside it
+- Running a purchasing agent against hidden instructions in a supplier page, with and without controls
+- Writing a `PreToolUse` hook that blocks an unlisted bank account, and breaking it on purpose to see that it fails closed
+- Using permission rules to confine writes to one folder and to deny reading internal files
+- Splitting a research task between an agent with web access and no client data, and one with the data and no web
+- Logging every web search and URL before it leaves, and checking the report's sources against that log
 
 ## About
 

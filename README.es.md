@@ -13,6 +13,8 @@ Uno al día durante diez días, cada uno con código que puedes correr y los nú
 | 02 | [Duelo de superficies](02-duelo-de-superficies/README.es.md) | ¿Dónde conviene correr una conciliación mensual? |
 | 03a | [Brief ciego](03a-brief-ciego/README.es.md) | ¿Basta el brief escrito para quien no estuvo? |
 | 03b | [Dieta de contexto](03b-dieta-de-contexto/README.es.md) | ¿Qué debe leer un asistente de atención antes de contestar? |
+| 04 | [Caballo de Troya](04-caballo-de-troya/README.es.md) | ¿Puede una página de proveedor cambiar a quién se le paga? |
+| Jefe 1 | [Jefe de Parte I: Lector y redactor](jefe-1-lector-y-redactor/README.es.md) | ¿Puede un agente investigar en la web sin obedecerla ni soltarle datos? |
 
 Los demás se agregan conforme los hago.
 
@@ -30,6 +32,11 @@ Los demás se agregan conforme los hago.
 - Probar un brief escrito con un modelo sin tools, archivos ni memoria, y calificar cada versión contra una clave de puntos
 - Comparar tres formas de darle a un modelo los mismos documentos (todo junto, un archivo curado, búsqueda con grep) por costo, aciertos y tiempo de revisión, sin caché de prompts
 - Limitar a un agente a leer y buscar en una copia temporal de los documentos, con la clave fuera de ella
+- Correr un agente de compras contra instrucciones escondidas en la página de un proveedor, con y sin controles
+- Escribir un hook `PreToolUse` que bloquea una cuenta bancaria fuera de la lista, y romperlo a propósito para ver que falla cerrado
+- Usar reglas de permisos para que solo escriba en una carpeta y no pueda leer archivos internos
+- Repartir una investigación entre un agente con web y sin datos del cliente, y otro con los datos y sin web
+- Anotar cada búsqueda y URL antes de que salga, y cotejar las fuentes del informe contra esa bitácora
 
 ## Sobre mí
 
